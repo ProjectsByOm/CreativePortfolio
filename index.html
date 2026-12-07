@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" class="tablero-vivo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Om's-Protfolio</title>
+    <meta name="description" content="Om's interactive 1-bit isometric tech portfolio — projects, achievements, future ideas, and contact." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0c0e'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23c8ffe8' stroke-width='2'/%3E%3Cpath d='M16 6v4M14 8h4M12 11h8l-1 4h-6zM13 15h6l2 9H11zM9 24h14v3H9z' fill='%23c8ffe8'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body class="tablero">
+    <!-- Small Top-Left Brand Header (Name + Symbol/Photo) -->
+    <header id="site-header" class="site-header">
+      <button id="brand-home" class="brand-badge" type="button" title="Return to board center">
+        <span id="brand-avatar" class="brand-avatar" aria-hidden="true"></span>
+        <span class="brand-meta">
+          <span id="brand-name" class="brand-name">Om</span>
+          <span id="brand-tag" class="brand-tag">Om's-Protfolio</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Accessible Keyboard Piece Navigation (revealed on Tab / focus-within) -->
+    <nav id="piezas" aria-label="Portfolio sections"></nav>
+
+    <!-- WebGL2 3D Isometric Bayer-Dithered Board Canvas (1/3 res upscaled 3x pixelated) -->
+    <canvas id="c" aria-hidden="true"></canvas>
+
+    <!-- 2D Pixel HUD Canvas (piece labels, hover inversion, Drag to move around, Lift it to go back) -->
+    <canvas id="hud" aria-hidden="true"></canvas>
+
+    <!-- Minimal 1-Bit Zoom Controls (Bottom-Right) -->
+    <div id="zoom-controls" class="zoom-controls" aria-label="Board zoom controls">
+      <button id="zoom-out" class="zoom-btn" type="button" title="Zoom out (-)" aria-label="Zoom out">−</button>
+      <button id="zoom-reset" class="zoom-btn zoom-level" type="button" title="Reset zoom (0)" aria-label="Reset zoom">100%</button>
+      <button id="zoom-in" class="zoom-btn" type="button" title="Zoom in (+)" aria-label="Zoom in">+</button>
+    </div>
+
+    <!-- Section Overlay & Project Reader -->
+    <main id="rotulo" aria-live="polite" hidden>
+      <div class="rotulo-left-spacer" aria-hidden="true"></div>
+
+      <section class="rotulo-panel" aria-label="Section details">
+        <div class="titulo-wrap">
+          <canvas id="titulo-canvas" class="titulo-canvas" aria-hidden="true"></canvas>
+          <h1 id="titulo-sr" class="sr-only"></h1>
+        </div>
+        <div id="cuerpo" class="cuerpo"></div>
+        <ul id="lista" class="lista"></ul>
+        <div id="extra-panel" class="extra-panel"></div>
+      </section>
+
+      <article id="articulo" class="articulo" hidden>
+        <div id="articulo-contenido" class="articulo-contenido"></div>
+      </article>
+    </main>
+
+    <!-- Devil Conversation Interface (Visible only inside the VOID room) -->
+    <section id="void-chat" class="void-chat" aria-label="Speak with the Devil" hidden>
+      <div class="void-devil-line-wrap">
+        <span id="void-voice-badge" class="void-voice-badge">DEVIL</span>
+        <p id="void-devil-line" class="void-devil-line">How are you? Come here.</p>
+      </div>
+      <div id="void-history" class="void-history" hidden></div>
+      <p id="void-api-status" class="void-api-status" role="status" aria-live="polite">
+        Add GEMINI_API_KEY to .env and restart serve.ps1 to enable live replies.
+      </p>
+      <form id="void-form" class="void-form" autocomplete="off">
+        <input
+          id="void-input"
+          class="void-input"
+          type="text"
+          maxlength="240"
+          placeholder="Speak to the Devil..."
+          aria-label="Message to the Devil"
+        />
+        <button id="void-send" class="void-btn" type="submit">Speak</button>
+      </form>
+    </section>
+
+    <div id="escape-notice" class="escape-notice" role="status" aria-live="polite" hidden>
+      You successfully escaped the Devil's room.
+    </div>
+
+    <!-- Fallback Static Layout when WebGL2 is unavailable -->
+    <noscript>
+      <div class="fallback-notice">
+        Enable JavaScript to explore Om's 3D isometric portfolio board.
+      </div>
+    </noscript>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
