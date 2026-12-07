@@ -290,7 +290,7 @@ links: [
   },
   {
     label: 'LinkedIn',
-    url: ''
+    url: 'www.linkedin.com/in/om-pounekar-1967b5442'
   },
   {
     label: 'GitHub',
@@ -330,7 +330,7 @@ links: [
 links: [
   {
     label: 'Visit my LinkedIn profile',
-    url: ''
+    url: 'www.linkedin.com/in/om-pounekar-1967b5442'
   },
   {
     label: 'Get in touch directly →',
